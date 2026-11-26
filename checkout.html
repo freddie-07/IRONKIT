@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Ironkit Men's Grooming</title>
+<meta name="description" content="Secure checkout for Ironkit men's grooming products. Fast shipping with Cash on Delivery (COD) and UPI at doorstep across India.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="ticker" aria-label="Skin care, Beard care, Hair care, Grooming kits, 12 everyday essentials, Ask us for a routine">
+  <div aria-hidden="true">
+    <span>Skin care</span><span>Beard care</span><span>Hair care</span><span>Grooming kits</span><span>12 everyday essentials</span><span>Ask us for a routine</span>
+    <span>Skin care</span><span>Beard care</span><span>Hair care</span><span>Grooming kits</span><span>12 everyday essentials</span><span>Ask us for a routine</span>
+    <span>Skin care</span><span>Beard care</span><span>Hair care</span><span>Grooming kits</span><span>12 everyday essentials</span><span>Ask us for a routine</span>
+    <span>Skin care</span><span>Beard care</span><span>Hair care</span><span>Grooming kits</span><span>12 everyday essentials</span><span>Ask us for a routine</span>
+  </div>
+</div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">IRONKIT<i>.</i> <small>Men's Grooming</small></a>
+    <div class="nav-group">
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="grooming-guide.html">Guide</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="bag-btn" type="button" aria-label="View shopping bag, 0 items">
+          Bag (<span id="bag-count">0</span>)
+        </button>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation menu">Menu</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="checkout-container" class="wrap">
+    <p class="tag">Secure Checkout</p>
+    <h1>Complete Your Order<i>.</i></h1>
+    <p class="lead">Free delivery &amp; Cash on Delivery across Delhi NCR and pan-India.</p>
+
+    <!-- Empty State Notice (shown if cart is empty) -->
+    <div id="checkout-empty-notice" style="display:none; background:var(--card); border:1px solid var(--line); padding:40px; text-align:center;">
+      <h2>Your Bag is Empty<i>.</i></h2>
+      <p class="lead" style="margin-bottom:24px;">You haven't added any products or kits to your bag yet.</p>
+      <a class="btn" href="products.html">Explore Products</a>
+    </div>
+
+    <!-- 2-Column Checkout Layout -->
+    <div class="checkout-grid">
+      <!-- Left: Checkout Form -->
+      <form id="checkout-form" class="checkout-box" novalidate>
+        <h2>Shipping &amp; Delivery Details<i>.</i></h2>
+        
+        <label>
+          Full Name
+          <input type="text" name="fullname" id="fullname" required autocomplete="name" placeholder="e.g. Alok Sharma">
+          <span id="fullname-error" class="field-error"></span>
+        </label>
+
+        <label>
+          Email Address
+          <input type="email" name="email" id="email" required autocomplete="email" placeholder="e.g. alok@example.com">
+          <span id="email-error" class="field-error"></span>
+        </label>
+
+        <label>
+          10-Digit Mobile (for delivery updates &amp; COD verification)
+          <input type="tel" name="phone" id="phone" required pattern="[6-9][0-9]{9}" autocomplete="tel" placeholder="e.g. 9876543210">
+          <span id="phone-error" class="field-error"></span>
+        </label>
+
+        <label>
+          Delivery Street Address
+          <textarea name="address" id="address" rows="3" required autocomplete="street-address" placeholder="Flat / House No., Building, Street, Landmark"></textarea>
+          <span id="address-error" class="field-error"></span>
+        </label>
+
+        <div class="two" style="gap:16px;">
+          <label>
+            City / Region
+            <input type="text" name="city" id="city" required placeholder="e.g. Delhi, Gurugram, Noida">
+            <span id="city-error" class="field-error"></span>
+          </label>
+
+          <label>
+            6-Digit Pincode
+            <input type="text" name="pincode" id="pincode" required pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="e.g. 110001">
+            <span id="pincode-error" class="field-error"></span>
+          </label>
+        </div>
+
+        <h3 style="margin-top:24px;">Select Payment Method<i>.</i></h3>
+        <div class="payment-options">
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="Cash on Delivery (COD)" checked>
+            <div>
+              <strong>Cash on Delivery (COD)</strong>
+              <div style="font-size:13px; color:var(--sage);">Pay with cash at your doorstep upon receiving the parcel.</div>
+            </div>
+          </label>
+
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="UPI on Delivery — Pay at Doorstep">
+            <div>
+              <strong>UPI on Delivery &mdash; Pay at Doorstep</strong>
+              <div style="font-size:13px; color:var(--sage);">Scan delivery executive's UPI QR code (Google Pay, PhonePe, Paytm).</div>
+            </div>
+          </label>
+        </div>
+
+        <input type="checkbox" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <p id="checkout-status" role="status" style="margin:12px 0;"></p>
+        <button type="submit" class="btn" style="width:100%; padding:14px 24px; font-size:16px;">Place Order (COD / UPI)</button>
+        <p class="muted" style="text-align:center; margin-top:12px;">By placing this order you accept Ironkit's <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+
+      <!-- Right: Order Summary -->
+      <div class="checkout-box">
+        <h2>Order Summary<i>.</i></h2>
+        <div id="checkout-summary-items" class="order-items-list">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Items Subtotal:</span>
+          <strong id="checkout-subtotal">&#8377;0</strong>
+        </div>
+        <div class="cart-summary-row">
+          <span>Delivery Charges:</span>
+          <strong style="color:var(--glacial)">FREE</strong>
+        </div>
+        <div class="cart-summary-row">
+          <span>Cash on Delivery Handling:</span>
+          <strong style="color:var(--glacial)">&#8377;0 (FREE)</strong>
+        </div>
+        <div class="order-total-row">
+          <span>Total Payable:</span>
+          <strong id="checkout-total" style="color:var(--glacial)">&#8377;0</strong>
+        </div>
+
+        <div style="margin-top:24px; background:var(--bg); border:1px solid var(--line); padding:16px; font-size:13px;">
+          <p style="margin:0 0 8px; color:var(--frost); font-weight:600;">&#10003; Ironkit Delivery Promise:</p>
+          <ul style="margin:0; padding-left:18px; color:var(--sage); line-height:1.6;">
+            <li>Dispatch within 24 hours from Delhi NCR warehouse.</li>
+            <li>3&ndash;5 business days pan-India delivery.</li>
+            <li>No advance payment required. Inspect parcel at delivery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Ironkit Men's Grooming</strong><br>Skin, beard, and hair care built for the daily grind.</p>
+    <p>
+      <a href="products.html">Products</a> &middot; 
+      <a href="about.html">About</a> &middot; 
+      <a href="contact.html">Contact</a> &middot; 
+      <a href="grooming-guide.html">Grooming Guide</a> &middot; 
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+    <p>Contact: Alok &middot; Email: <a href="mailto:freddieyadav@gmail.com">freddieyadav@gmail.com</a> &middot; Phone: <a href="tel:+916306970140">+91 6306970140</a> &middot; Location: Delhi NCR, India</p>
+    <p class="muted">Student digital marketing project. Sample prices &amp; mock products for portfolio demonstration. &copy; 2026 Ironkit.</p>
+  </div>
+</footer>
+</body>
+</html>
